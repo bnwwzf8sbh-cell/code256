@@ -1,0 +1,227 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Bitcoin Core 32.1 · 118^118 Code256 L402 Proof API",
+    "version": "1.1.0",
+    "description": "L402 (Lightning HTTP 402) paid proofs over verified Bitcoin mainnet Code256 data and live mainnet blocks. Flow: request paid endpoint -> HTTP 402 + WWW-Authenticate: L402 macaroon=\"...\", invoice=\"lnbc...\" -> pay invoice -> get preimage (wallet or GET /api/v1/status) -> retry with Authorization: L402 <macaroon>:<preimage_hex> -> HTTP 200 proof."
+  },
+  "servers": [
+    {
+      "url": "https://btc32-118-code256.netlify.app"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "L402": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "L402 <macaroon>:<preimage_hex>"
+      }
+    },
+    "responses": {
+      "PaymentRequired": {
+        "description": "Payment Required. Pay the BOLT11 invoice and retry with Authorization: L402 <macaroon>:<preimage_hex>.",
+        "headers": {
+          "WWW-Authenticate": {
+            "schema": {
+              "type": "string"
+            },
+            "description": "L402 macaroon=\"<macaroon>\", invoice=\"<bolt11>\""
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Service status and ledger stats (free)",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/pricing": {
+      "get": {
+        "summary": "Prices in sats and endpoint list (free)",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/status": {
+      "get": {
+        "summary": "Check settlement for a macaroon (free)",
+        "parameters": [
+          {
+            "name": "macaroon",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{settled:false} or {settled:true, preimage, authorization}"
+          },
+          "401": {
+            "description": "Invalid or expired macaroon"
+          }
+        }
+      }
+    },
+    "/api/v1/check": {
+      "post": {
+        "summary": "Check settlement for a macaroon (free)",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "macaroon": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Settlement status"
+          }
+        }
+      }
+    },
+    "/api/v1/block": {
+      "get": {
+        "summary": "Code256 block proof (L402 paid)",
+        "security": [
+          {
+            "L402": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "height",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 262
+            },
+            "example": 170
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Proof + receipt"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        }
+      }
+    },
+    "/api/v1/sat": {
+      "get": {
+        "summary": "Ordinals satoshi movement trail (L402 paid)",
+        "security": [
+          {
+            "L402": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "sat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "example": 45000000000
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Proof + receipt"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        }
+      }
+    },
+    "/api/v1/verify": {
+      "get": {
+        "summary": "Verify a block's Code256 records (L402 paid)",
+        "security": [
+          {
+            "L402": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "height",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 262
+            },
+            "example": 170
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Proof + receipt"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        }
+      }
+    },
+    "/api/v1/live": {
+      "get": {
+        "summary": "Live Bitcoin mainnet block + deterministic 118^118 Code256 commitment (L402 paid)",
+        "security": [
+          {
+            "L402": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "height",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "tip",
+            "description": "Block height or 'tip' (default)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Live block + Code256 commitment + receipt"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+# Bitcoin Core 32.1 · 118^118 — Code256 L402 Proof API
+
+> Paid, Lightning-settled (L402) proofs over verified Bitcoin mainnet data: 263 verified mainnet blocks (0–262), 1,341 Code256 records chained with 118^118 commitments and 256-bit prime primers, plus live mainnet block lookups with deterministic 118^118 Code256 commitments.
+> Base URL: https://btc32-118-code256.netlify.app
+> Machine-readable spec: https://btc32-118-code256.netlify.app/openapi.json
+> Agent discovery manifest: https://btc32-118-code256.netlify.app/.well-known/agent.json
+> L402 service catalog: https://btc32-118-code256.netlify.app/.well-known/l402.json
+> Sitemap: https://btc32-118-code256.netlify.app/sitemap.xml
+
+## Free endpoints
+- GET /api/health — service status, ledger stats, active Lightning backend.
+- GET /api/pricing — current per-endpoint prices in sats, payout label (genesis-mainnet-treasury, <YOUR_BTC_ADDRESS>).
+- GET /api/v1/status?macaroon=<macaroon> (or POST /api/v1/check with {"macaroon": "..."}) — check whether the invoice for a macaroon is settled; when settled returns the preimage and "authorization": "L402 <macaroon>:<preimage>".
+
+## L402-paid endpoints
+- GET /api/v1/block?height=<0-262> — Code256 block record and all records in that block.
+- GET /api/v1/sat?sat=<sat number> — Ordinals FIFO movement trail for a satoshi.
+- GET /api/v1/verify?height=<0-262> — hash-chain, primer and subsidy-range verification for a block.
+- GET /api/v1/live?height=<number|tip> — current Bitcoin mainnet block header and stats from mempool.space plus a deterministic live 118^118 Code256 commitment and 256-bit prime primer.
+
+Prices are listed by /api/pricing (prices_sats: block, sat, verify, live).
+
+## Miner
+- GET /api/v1/miner-status — free live telemetry of the Code256 custom miner and pruned Bitcoin Core 32.1 mainnet node (sync progress, peers, hashrate, Stratum v1 status). Dashboard: https://btc32-118-code256.netlify.app/#miner
+- GET /api/v1/deploy-kit — "Deploy Your Own Miner" kit, $25 one-time (priced in sats at the live BTC/USD rate). L402-paid; after payment returns setup steps plus the code256_hasher.cpp and code256_miner.py sources. Page: https://btc32-118-code256.netlify.app/deploy-miner
+
+## L402 payment flow
+1. Request a paid endpoint without Authorization.
+2. The API responds HTTP 402 Payment Required with header:
+   WWW-Authenticate: L402 macaroon="<l402v1 macaroon>", invoice="<BOLT11 lnbc… invoice>"
+   The JSON body repeats macaroon, invoice, payment_hash, price_sats and expires_at.
+3. Pay the BOLT11 invoice with any Lightning wallet.
+4. Obtain the preimage: from your wallet, or poll GET /api/v1/status?macaroon=<macaroon> until {"settled": true} and read "authorization".
+5. Retry the same endpoint with header:
+   Authorization: L402 <macaroon>:<preimage_hex>
+6. The API verifies the HMAC-SHA256 macaroon signature, expiry (1 hour), endpoint binding, sha256(preimage) == payment_hash and settlement, then returns HTTP 200 with the proof and a receipt.
+
+Macaroons are bound to the endpoint (and for /api/v1/live, to the requested height or "tip").
+
+## Notes
+- Lightning backend: Nostr Wallet Connect (NWC) to a mainnet Lightning wallet.
+- The -code256rewardbps coinbase split is regtest/custom-fork only and disabled on Bitcoin mainnet.
+
+## Discovery
+- https://btc32-118-code256.netlify.app/.well-known/agent.json — A2A / AI-agent discovery manifest (service, auth, paid endpoints and prices).
+- https://btc32-118-code256.netlify.app/.well-known/l402.json — machine-readable L402 service catalog (protocol, network, currency, endpoints, prices).
+- https://btc32-118-code256.netlify.app/openapi.json — OpenAPI 3.1 spec.
+- https://btc32-118-code256.netlify.app/sitemap.xml — sitemap.

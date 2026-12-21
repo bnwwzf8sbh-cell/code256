@@ -1,0 +1,114 @@
+{
+  "name": "Code256 · Bitcoin Core 32.1 L402 Proof API",
+  "description": "Pay-per-call Bitcoin mainnet Code256 proof API settled over Lightning with L402.",
+  "protocol": "L402",
+  "protocol_detail": "HTTP 402 Payment Required + HMAC-SHA256 macaroon + BOLT11 Lightning invoice",
+  "network": "bitcoin-mainnet",
+  "currency": "sats",
+  "base_url": "https://btc32-118-code256.netlify.app",
+  "authentication": {
+    "challenge_header": "WWW-Authenticate",
+    "challenge_scheme": "L402",
+    "authorization_header": "Authorization",
+    "authorization_format": "L402 <macaroon>:<preimage_hex>",
+    "macaroon_ttl_seconds": 3600
+  },
+  "endpoints": [
+    {
+      "id": "block",
+      "method": "GET",
+      "path": "/api/v1/block?height=<0-262>",
+      "url": "https://btc32-118-code256.netlify.app/api/v1/block",
+      "price_sats": 10,
+      "paid": true,
+      "description": "Code256 block record and all records in that block (verified mainnet blocks 0-262)."
+    },
+    {
+      "id": "sat",
+      "method": "GET",
+      "path": "/api/v1/sat?sat=<sat number>",
+      "url": "https://btc32-118-code256.netlify.app/api/v1/sat",
+      "price_sats": 25,
+      "paid": true,
+      "description": "Ordinals FIFO movement trail for a satoshi."
+    },
+    {
+      "id": "verify",
+      "method": "GET",
+      "path": "/api/v1/verify?height=<0-262>",
+      "url": "https://btc32-118-code256.netlify.app/api/v1/verify",
+      "price_sats": 50,
+      "paid": true,
+      "description": "Hash-chain, primer and subsidy-range verification for a block."
+    },
+    {
+      "id": "live",
+      "method": "GET",
+      "path": "/api/v1/live?height=<number|tip>",
+      "url": "https://btc32-118-code256.netlify.app/api/v1/live",
+      "price_sats": 50,
+      "paid": true,
+      "description": "Current Bitcoin mainnet block header and stats plus a deterministic live 118^118 Code256 commitment and 256-bit prime primer."
+    },
+    {
+      "id": "deploy-kit",
+      "method": "GET",
+      "path": "/api/v1/deploy-kit",
+      "url": "https://btc32-118-code256.netlify.app/api/v1/deploy-kit",
+      "price_usd": 25,
+      "price_sats": "dynamic: round(25 / BTCUSD * 1e8)",
+      "paid": true,
+      "description": "Deploy Your Own Miner kit: setup guide, pruned Bitcoin Core 32.1 mainnet config, Stratum v1 settings, and the code256_hasher.cpp and code256_miner.py sources. $25 one-time.",
+      "page": "https://btc32-118-code256.netlify.app/deploy-miner"
+    }
+  ],
+  "free_endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "description": "Service status, ledger stats, active Lightning backend."
+    },
+    {
+      "method": "GET",
+      "path": "/api/pricing",
+      "description": "Current per-endpoint prices in sats."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/status?macaroon=<macaroon>",
+      "description": "Check whether the invoice for a macaroon is settled; returns the preimage and Authorization value when settled."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/check",
+      "description": "Same as status, with JSON body {\"macaroon\": \"...\"}."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/miner-status",
+      "description": "Live telemetry of the Code256 custom miner and pruned mainnet node."
+    }
+  ],
+  "example": {
+    "request": "curl -i \"https://btc32-118-code256.netlify.app/api/v1/live?height=tip\"",
+    "expected": "HTTP 402 with WWW-Authenticate: L402 macaroon=\"...\", invoice=\"lnbc...\""
+  },
+  "payment_flow": [
+    "Request a paid endpoint without Authorization.",
+    "Receive HTTP 402 Payment Required with header: WWW-Authenticate: L402 macaroon=\"...\", invoice=\"lnbc...\" (JSON body repeats macaroon, invoice, payment_hash, price_sats, expires_at).",
+    "Pay the BOLT11 Lightning invoice with any Lightning wallet.",
+    "Get the preimage from your wallet, or poll GET /api/v1/status?macaroon=<macaroon> until settled.",
+    "Retry the same endpoint with header: Authorization: L402 <macaroon>:<preimage_hex>.",
+    "Receive HTTP 200 with the proof and a receipt."
+  ],
+  "discovery": {
+    "homepage": "https://btc32-118-code256.netlify.app/",
+    "llms_txt": "https://btc32-118-code256.netlify.app/llms.txt",
+    "openapi": "https://btc32-118-code256.netlify.app/openapi.json",
+    "agent_json": "https://btc32-118-code256.netlify.app/.well-known/agent.json",
+    "l402_json": "https://btc32-118-code256.netlify.app/.well-known/l402.json",
+    "sitemap": "https://btc32-118-code256.netlify.app/sitemap.xml",
+    "robots": "https://btc32-118-code256.netlify.app/robots.txt",
+    "deploy_miner_page": "https://btc32-118-code256.netlify.app/deploy-miner"
+  }
+}

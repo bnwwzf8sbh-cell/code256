@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitcoin Core 32.1 · 118^118 — Code256 Vault</title>
+<meta name="description" content="Code256 · Bitcoin Core 32.1 L402 Proof API: pay-per-call Lightning HTTP 402 proofs over 263 verified Bitcoin mainnet blocks, 1,341 Code256 records, Ordinals FIFO sat trails and live mainnet block commitments. 10–50 sats per call.">
+<link rel="canonical" href="https://btc32-118-code256.netlify.app/">
+<meta property="og:title" content="Code256 · Bitcoin Core 32.1 L402 Proof API">
+<meta property="og:description" content="Code256 · Bitcoin Core 32.1 L402 Proof API: pay-per-call Lightning HTTP 402 proofs over 263 verified Bitcoin mainnet blocks, 1,341 Code256 records, Ordinals FIFO sat trails and live mainnet block commitments. 10–50 sats per call.">
+<meta property="og:url" content="https://btc32-118-code256.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code256">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Code256 · Bitcoin Core 32.1 L402 Proof API">
+<meta name="twitter:description" content="Code256 · Bitcoin Core 32.1 L402 Proof API: pay-per-call Lightning HTTP 402 proofs over 263 verified Bitcoin mainnet blocks, 1,341 Code256 records, Ordinals FIFO sat trails and live mainnet block commitments. 10–50 sats per call.">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebAPI",
+ "name": "Code256 · Bitcoin Core 32.1 L402 Proof API",
+ "description": "Code256 · Bitcoin Core 32.1 L402 Proof API: pay-per-call Lightning HTTP 402 proofs over 263 verified Bitcoin mainnet blocks, 1,341 Code256 records, Ordinals FIFO sat trails and live mainnet block commitments. 10–50 sats per call.",
+ "url": "https://btc32-118-code256.netlify.app/",
+ "documentation": "https://btc32-118-code256.netlify.app/llms.txt",
+ "termsOfService": "https://btc32-118-code256.netlify.app/api/pricing",
+ "provider": {
+  "@type": "Organization",
+  "name": "Code256",
+  "url": "https://btc32-118-code256.netlify.app/"
+ },
+ "potentialAction": {
+  "@type": "ConsumeAction",
+  "target": "https://btc32-118-code256.netlify.app/api/v1/live?height=tip"
+ }
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0b0d'/><text x='16' y='22' font-size='15' text-anchor='middle' fill='%23D9A441' font-family='sans-serif'>₿</text></svg>">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">₿</div>
+    <div>
+      <div class="brand-title">Bitcoin Core 32.1 · <span class="gold">118^118</span></div>
+      <div class="brand-sub">Code256 Proof Vault · Ordinals FIFO · L402</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="pill" id="backend-pill">Lightning: checking…</span>
+    <span class="pill pill-ok">Mainnet ledger verified</span>
+  </div>
+</header>
+
+<section class="telemetry" id="telemetry">
+  <div class="t-item"><div class="t-val">263</div><div class="t-lbl">verified mainnet blocks (0–262)</div></div>
+  <div class="t-item"><div class="t-val">1,341</div><div class="t-lbl">Code256 records</div></div>
+  <div class="t-item"><div class="t-val">1.315T</div><div class="t-lbl">sats conserved (Ordinals FIFO)</div></div>
+  <div class="t-item"><div class="t-val">46/46</div><div class="t-lbl">tests passing</div></div>
+  <div class="t-item"><div class="t-val" id="t-backend">—</div><div class="t-lbl">Lightning backend</div></div>
+</section>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="console">Live Proof API Console</button>
+  <button class="tab" data-tab="explorer">Code256 &amp; Ordinals Explorer</button>
+  <button class="tab" data-tab="calc">Reward &amp; Fee Calculator</button>
+  <button class="tab" data-tab="arch">Architecture &amp; Genesis Script</button>
+  <button class="tab" data-tab="miner">⛏ Live Miner</button>
+  <a class="tab tab-cta" href="/deploy-miner">Deploy Your Own Miner ($25)</a>
+</nav>
+
+<main>
+  <!-- CONSOLE -->
+  <section class="panel active" id="tab-console">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Live Proof API Console</h2>
+        <p class="muted">Calls the live Netlify Functions on this site. Free endpoints return JSON; paid endpoints return a real HTTP 402 with a <code>WWW-Authenticate: L402</code> macaroon + invoice challenge.</p>
+        <div class="btn-row">
+          <button class="btn" data-call="/api/health">GET /api/health</button>
+          <button class="btn" data-call="/api/pricing">GET /api/pricing</button>
+        </div>
+        <div class="form-row">
+          <label>Block height <input id="in-block" type="number" min="0" max="262" value="170"></label>
+          <button class="btn gold" data-paid="block">GET /api/v1/block</button>
+          <button class="btn gold" data-paid="verify">GET /api/v1/verify</button>
+        </div>
+        <div class="form-row">
+          <label>Sat number <input id="in-sat" type="number" min="0" value="45000000000"></label>
+          <button class="btn gold" data-paid="sat">GET /api/v1/sat</button>
+        </div>
+        <div class="form-row">
+          <label>Live mainnet height <input id="in-live" type="text" value="tip" placeholder="tip or block height"></label>
+          <button class="btn gold" id="btn-live">GET /api/v1/live</button>
+          <span class="muted small">Current mainnet block from mempool.space + live 118^118 Code256 commitment (<span class="p-live">…</span> sats)</span>
+        </div>
+        <div class="small muted">AI agents: <a class="gold" href="/llms.txt">/llms.txt</a> · <a class="gold" href="/openapi.json">/openapi.json</a></div>
+        <div class="status-line" id="status-line">Ready.</div>
+      </div>
+      <div class="card" id="challenge-card">
+        <h2>L402 Challenge</h2>
+        <div id="challenge"><p class="muted">Call a paid endpoint to see the live 402 challenge.</p></div>
+        <div id="invoice-box" class="invoice-box" hidden>
+          <div class="muted small">Pay this mainnet Lightning invoice with Wallet of Satoshi or any Lightning wallet:</div>
+          <div class="qr-wrap" id="qr-wrap"><div id="qr" class="qr" role="img" aria-label="Lightning invoice QR code"></div></div>
+          <div class="muted small qr-note">Scan with Wallet of Satoshi (or any Lightning wallet). Proof unlocks automatically once paid.</div>
+          <div class="invoice-str mono" id="invoice-str"></div>
+          <div class="btn-row">
+            <a class="btn gold" id="btn-wos" href="#">Pay with Wallet of Satoshi</a>
+            <button class="btn" id="btn-copy">Copy invoice</button>
+            <button class="btn" id="btn-check">Check payment</button>
+            <span class="small muted" id="copy-status"></span>
+          </div>
+          <div class="pay-status small" id="pay-status">Waiting for payment…</div>
+          <details class="manual"><summary class="small muted">Or paste preimage (advanced L402 clients)</summary>
+            <div class="form-row"><label class="grow">Preimage (64 hex chars) <input id="in-preimage" type="text" spellcheck="false" autocomplete="off" placeholder="preimage hex"></label><button class="btn" id="btn-preimage">Unlock with preimage</button></div>
+          </details>
+        </div>
+        <div class="btn-row" id="unlock-row" hidden>
+          <button class="btn gold" id="btn-settle">Demo settle + unlock</button>
+          <button class="btn" id="btn-retry">Re-request challenge</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Response</h2><span class="pill" id="resp-code">—</span></div>
+      <pre id="resp" class="code">// Responses appear here.</pre>
+    </div>
+    <div class="card notice" id="mode-notice">
+      <strong>Settlement mode:</strong> <span id="mode-text">checking…</span>
+      <div class="muted small">The <code>-code256rewardbps</code> coinbase split is regtest / custom-fork only and is disabled on Bitcoin mainnet. Mainnet rewards come only from paid L402 API calls settled over Lightning.</div>
+    </div>
+  </section>
+
+  <!-- EXPLORER -->
+  <section class="panel" id="tab-explorer">
+    <div class="card">
+      <div class="card-head"><h2>Code256 &amp; Ordinals Explorer</h2><span class="muted small" id="ex-count"></span></div>
+      <div class="form-row">
+        <label class="grow">Search <input id="ex-q" type="search" placeholder="height, txid, block hash, record name, root, primer…"></label>
+        <label>Kind
+          <select id="ex-kind"><option value="">all</option><option>block</option><option>tx</option><option>sat-movement</option><option>form-to-function</option></select>
+        </label>
+        <div class="chips"><span class="muted small">Key blocks:</span>
+          <button class="chip" data-h="0">0</button><button class="chip" data-h="9">9</button><button class="chip" data-h="170">170</button><button class="chip" data-h="262">262</button>
+        </div>
+      </div>
+      <div class="summary-grid" id="ex-summary"></div>
+      <div class="table-wrap">
+        <table id="ex-table"><thead><tr><th>ID</th><th>Height</th><th>Kind</th><th>Name</th><th>Code256 root</th><th>256-bit prime primer</th><th>Detail</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="btn-row"><button class="btn" id="ex-more">Show more</button></div>
+    </div>
+    <div class="card" id="ex-detail-card" hidden><h2>Record detail</h2><pre class="code" id="ex-detail"></pre></div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="panel" id="tab-calc">
+    <div class="grid-2">
+      <div class="card">
+        <h2>L402 API Revenue</h2>
+        <p class="muted small">Projection only. Real mainnet sats arrive only when a live Lightning backend is connected.</p>
+        <label>Requests / day <input id="c-req" type="range" min="0" max="100000" step="100" value="5000"><output id="c-req-o"></output></label>
+        <label>Share: block proofs (<span class="p-block">…</span> sats) <input id="c-sb" type="range" min="0" max="100" value="50"><output id="c-sb-o"></output></label>
+        <label>Share: sat trails (<span class="p-sat">…</span> sats) <input id="c-ss" type="range" min="0" max="100" value="30"><output id="c-ss-o"></output></label>
+        <label>Share: verify (<span class="p-verify">…</span> sats) <input id="c-sv" type="range" min="0" max="100" value="20"><output id="c-sv-o"></output></label>
+        <label>BTC price (USD, assumption) <input id="c-px" type="number" min="0" value="100000"></label>
+        <div class="results" id="c-rev"></div>
+        <div class="bars" id="c-rev-bars"></div>
+      </div>
+      <div class="card">
+        <h2>Regtest Coinbase Split <span class="pill pill-warn">regtest / custom fork only</span></h2>
+        <p class="muted small">Models <code>-code256rewardbps</code> (0–5000 bps). The total coinbase always equals subsidy + fees — no extra coins are created. Bitcoin mainnet rejects custom coinbase splits.</p>
+        <label>Split to treasury (bps) <input id="s-bps" type="range" min="0" max="5000" step="50" value="1000"><output id="s-bps-o"></output></label>
+        <label>Block height <input id="s-h" type="number" min="0" value="1"></label>
+        <label>Fees (sats) <input id="s-fee" type="number" min="0" value="0"></label>
+        <div class="split-bar"><div id="s-miner" class="seg miner"></div><div id="s-treas" class="seg treas"></div></div>
+        <div class="legend"><span><i class="dot miner"></i>Miner</span><span><i class="dot treas"></i>Treasury (regtest)</span></div>
+        <div class="results" id="s-out"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCH -->
+  <section class="panel" id="tab-arch">
+    <div class="card">
+      <h2>Four-Layer Pipeline</h2>
+      <div class="pipeline">
+        <div class="layer"><div class="ln">1</div><h3>118^118</h3><p>Every record is committed modulo 118^118 (a 102-byte commitment) and chained to the previous Code256 root.</p></div>
+        <div class="arrow">→</div>
+        <div class="layer"><div class="ln">2</div><h3>Form-to-Function <em>dy/dx</em></h3><p>Transaction “form” is evaluated as a “function”; verified with zero conservation residual.</p></div>
+        <div class="arrow">→</div>
+        <div class="layer"><div class="ln">3</div><h3>Ordinals FIFO</h3><p>Satoshis are tracked first-in-first-out across 275 sat movements; 1,315,000,000,000 sats mined = sats in UTXOs.</p></div>
+        <div class="arrow">→</div>
+        <div class="layer"><div class="ln">4</div><h3>Code256 primers</h3><p>Each record gets a 256-bit prime primer (Miller–Rabin, 64 rounds) — 1,341 / 1,341 verified.</p></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>L402 Payment Flow</h2>
+        <ol class="flow">
+          <li>Client requests <code>/api/v1/block?height=170</code></li>
+          <li>API returns <strong>HTTP 402</strong> + <code>WWW-Authenticate: L402 macaroon="…", invoice="…"</code></li>
+          <li>Wallet pays the Lightning invoice and receives the preimage</li>
+          <li>Client retries with <code>Authorization: L402 &lt;macaroon&gt;:&lt;preimage&gt;</code></li>
+          <li>API checks HMAC signature, expiry, endpoint binding, preimage hash and settlement → returns the verified proof + receipt</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>“genesis” P2WSH Script</h2>
+        <table class="kv">
+          <tr><td>Witness script</td><td><code>OP_PUSHBYTES_7 67656e65736973 OP_DROP &lt;pubkey&gt; OP_CHECKSIG</code></td></tr>
+          <tr><td>Pushed tag</td><td><code>67656e65736973</code> = "genesis"</td></tr>
+          <tr><td>Mainnet address</td><td class="gold mono"><YOUR_BTC_ADDRESS></td></tr>
+          <tr><td>Signet address</td><td class="gold mono">tb1q4nyd…zhfkw4</td></tr>
+          <tr><td>Payout label</td><td>genesis-mainnet-treasury</td></tr>
+          <tr><td>Private keys</td><td>sealed locally in the vault — never deployed</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Deployment &amp; Reward Status</h2>
+      <ul class="plain">
+        <li><strong>Paid proof API (Option A):</strong> live on Netlify Functions. Lightning backend: <span id="arch-backend">checking…</span>.</li>
+        <li><strong>Coinbase split (Option C):</strong> <code>-code256rewardbps</code> works on regtest / custom forks only; mainnet consensus rejects custom coinbase splits.</li>
+        <li><strong>To enable live mainnet Lightning settlement:</strong> add <code>PHOENIXD_URL</code> + <code>PHOENIXD_PASSWORD</code> (or <code>LND_REST_URL</code> + <code>LND_MACAROON_HEX</code>) and <code>L402_MACAROON_KEY</code> in Netlify environment variables, then redeploy.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LIVE MINER -->
+  <section class="panel" id="tab-miner">
+    <div class="card">
+      <div class="card-head">
+        <h2>Live Miner · Code256 custom miner &amp; Stratum v1</h2>
+        <span class="pill pill-warn" id="m-badge">Loading…</span>
+      </div>
+      <p class="muted small">Real-time telemetry from the pruned Bitcoin Core 32.1 mainnet node and the <code>code256</code> miner. Refreshes automatically every 15 seconds. <span id="m-updated">Updated —</span></p>
+      <div class="m-progress-head"><span id="m-sync-label">Mainnet sync</span><b id="m-sync-pct">—</b></div>
+      <div class="m-track" role="progressbar" aria-label="Mainnet sync progress"><div class="m-fill" id="m-fill" style="width:0%"></div></div>
+      <div class="m-progress-sub small muted" id="m-sync-sub">—</div>
+      <div class="summary-grid m-grid">
+        <div><span>Blocks validated</span><b id="m-blocks">—</b></div>
+        <div><span>Headers</span><b id="m-headers">—</b></div>
+        <div><span>Peers</span><b id="m-peers">—</b></div>
+        <div><span>SHA-NI hashrate</span><b id="m-hash">—</b></div>
+        <div><span>Miner process</span><b id="m-miner">—</b></div>
+        <div><span>Stratum v1 (port 3333)</span><b id="m-stratum">—</b></div>
+        <div><span>Coinbase tag</span><b id="m-tag">code256/118</b></div>
+        <div><span>Reward split</span><b id="m-split">90% Miner / 10% Treasury (0 extra coins)</b></div>
+        <div><span>Payout target (Alby Hub)</span><b id="m-payout"><YOUR_BTC_ADDRESS></b></div>
+        <div><span>Node</span><b id="m-node">pruned mainnet</b></div>
+      </div>
+      <div class="small muted">Telemetry JSON: <a class="gold" href="/api/v1/miner-status">/api/v1/miner-status</a> · Want to run this yourself? <a class="gold" href="/deploy-miner">Deploy Your Own Miner ($25)</a></div>
+    </div>
+  </section>
+</main>
+
+<section class="card" id="agent-quickstart" style="margin:16px 28px 0" aria-labelledby="qs-title">
+  <h2 id="qs-title">Agent &amp; Developer Quickstart</h2>
+  <p class="muted small">Machine-payable L402 API: paid endpoints answer <code>HTTP 402</code> with a <code>WWW-Authenticate: L402</code> macaroon + mainnet Lightning invoice. Pay it, then retry with <code>Authorization: L402 &lt;macaroon&gt;:&lt;preimage&gt;</code>. Prices: block 10 · sat 25 · verify 50 · live 50 sats.</p>
+  <pre class="code" id="qs-curl">curl -i "https://btc32-118-code256.netlify.app/api/v1/live?height=tip"</pre>
+  <div class="small muted">Discovery: <a class="gold" href="/llms.txt">/llms.txt</a> · <a class="gold" href="/openapi.json">/openapi.json</a> · <a class="gold" href="/.well-known/agent.json">/.well-known/agent.json</a> · <a class="gold" href="/.well-known/l402.json">/.well-known/l402.json</a> · <a class="gold" href="/sitemap.xml">/sitemap.xml</a></div>
+</section>
+
+
+<footer>Bitcoin Core 32.1 · 118^118 Code256 · data: verified mainnet blocks 0–262 · addresses shown shortened · no keys on this site</footer>
+<script src="/qr.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

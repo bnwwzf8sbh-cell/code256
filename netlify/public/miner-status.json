@@ -1,0 +1,18 @@
+{
+  "state": "syncing",
+  "chain": "main",
+  "blocks": 93039,
+  "headers": 981032,
+  "sync_pct": 0.0118,
+  "peers": 10,
+  "initial_block_download": true,
+  "pruned": true,
+  "miner_running": false,
+  "stratum_running": false,
+  "hashrate_mhs": 69.5,
+  "threads": 8,
+  "coinbase_tag": "code256/118",
+  "split_label": "90% Miner / 10% Treasury (0 extra coins)",
+  "payout_short": "<YOUR_BTC_ADDRESS>",
+  "updated_at": "2026-12-21T06:07:19Z"
+}

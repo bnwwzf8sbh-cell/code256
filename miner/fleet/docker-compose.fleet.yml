@@ -1,0 +1,35 @@
+# Code256 / 118^118 Stratum v1 worker fleet.
+# Build context is the parent miner/ directory (needs code256_hasher.cpp).
+#
+#   STRATUM_HOST=<your stratum server host> docker compose -f docker-compose.fleet.yml up -d --build --scale worker=118
+#   docker compose -f docker-compose.fleet.yml logs -f
+#   docker compose -f docker-compose.fleet.yml down
+#
+# Note: Compose names replicas worker-1, worker-2 ...; each container gets a unique Stratum
+# extranonce1 from the server, so the default WORKER_NAME is fine. Override it per host if you like.
+# Payouts are decided by the Stratum server (code256_miner.py stratum --miner-address <PAYOUT_ADDRESS>),
+# never by the workers, so every worker's rewards go to the same wallet.
+services:
+  worker:
+    build:
+      context: ..
+      dockerfile: fleet/Dockerfile
+    image: code256-worker:latest
+    restart: unless-stopped
+    environment:
+      STRATUM_HOST: ${STRATUM_HOST:-STRATUM_HOST}
+      STRATUM_PORT: ${STRATUM_PORT:-3333}
+      WORKER_NAME: ${WORKER_NAME:-worker-001}
+      THREADS: ${THREADS:-2}
+      STATS_INTERVAL: ${STATS_INTERVAL:-30}
+      STATS_FORMAT: ${STATS_FORMAT:-text}
+    # Optional CPU cap per worker container (uncomment to avoid oversubscribing a shared host):
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: "2"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

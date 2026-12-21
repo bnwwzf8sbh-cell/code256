@@ -1,0 +1,5 @@
+__pycache__/
+*.local.env
+*.log
+fleet/logs/
+fleet/run/

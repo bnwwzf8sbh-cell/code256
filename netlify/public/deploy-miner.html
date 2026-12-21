@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deploy Your Own Miner — Code256 · Bitcoin Core 32.1</title>
+<meta name="description" content="Deploy Your Own Miner: the Code256 custom Bitcoin miner and Stratum v1 deployment kit. C++20 SHA-NI hasher, Stratum v1 server for ASICs, Bitaxe and Antminer, pruned Bitcoin Core 32.1 config and opt-in coinbase split. $25 one-time, paid over Lightning with L402.">
+<link rel="canonical" href="https://btc32-118-code256.netlify.app/deploy-miner">
+<meta property="og:title" content="Deploy Your Own Miner — Code256">
+<meta property="og:description" content="C++20 SHA-NI hasher, Stratum v1 server for ASICs/Bitaxe/Antminer, pruned Bitcoin Core 32.1 config and opt-in coinbase split. $25 one-time over Lightning (L402).">
+<meta property="og:url" content="https://btc32-118-code256.netlify.app/deploy-miner">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0b0d'/><text x='16' y='22' font-size='15' text-anchor='middle' fill='%23D9A441' font-family='sans-serif'>₿</text></svg>">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">₿</div>
+    <div>
+      <div class="brand-title">Bitcoin Core 32.1 · <span class="gold">118^118</span></div>
+      <div class="brand-sub">Code256 Proof Vault · Ordinals FIFO · L402</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <a class="pill" href="/">← Back to vault</a>
+    <a class="pill" href="/#miner">⛏ Live Miner</a>
+  </div>
+</header>
+
+<section class="deploy-hero">
+  <h1>Deploy Your Own Miner</h1>
+  <p class="muted">The complete Code256 custom Bitcoin miner &amp; Stratum v1 deployment kit — build, configure and launch your own miner in minutes.</p>
+  <div><span class="price-big">$25</span> <span class="muted">one-time · <span id="d-sats">≈ … sats</span> · paid over Lightning (L402)</span></div>
+</section>
+
+<main>
+  <div class="grid-2">
+    <div class="card">
+      <h2>What's included</h2>
+      <ul class="feature-list">
+        <li><strong>C++20 SHA-NI hasher</strong> (<code>code256_hasher.cpp</code>) with midstate caching — ~69.5 MH/s on 8 threads.</li>
+        <li><strong>Miner &amp; Stratum v1 server</strong> (<code>code256_miner.py</code>, Python 3 stdlib only) with <code>mine</code> and <code>stratum</code> modes.</li>
+        <li><strong>Stratum v1 for ASICs, Bitaxe, Antminer</strong> and rented hashrate (<code>--difficulty 1024</code>, port 3333).</li>
+        <li><strong>Pruned Bitcoin Core 32.1 mainnet config</strong> (<code>bitcoin.conf</code> template).</li>
+        <li><strong>Opt-in coinbase split</strong> (<code>--treasury-bps</code>) carved out of the normal reward — 0 extra coins; <code>bc1q</code>/<code>bc1p</code> payouts.</li>
+        <li><strong>Step-by-step setup guide</strong> with copy-ready commands.</li>
+      </ul>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn gold" id="d-pay">Pay $25 with Lightning</button>
+      </div>
+      <div class="status-line" id="d-status">Press “Pay $25 with Lightning” to get a live mainnet invoice.</div>
+    </div>
+    <div class="card">
+      <h2>Lightning Payment</h2>
+      <div id="d-challenge"><p class="muted">Your invoice will appear here.</p></div>
+      <div id="d-invoice-box" class="invoice-box" hidden>
+        <div class="muted small">Pay this mainnet Lightning invoice with Wallet of Satoshi or any Lightning wallet:</div>
+        <div class="qr-wrap" id="d-qr-wrap"><div id="d-qr" class="qr" role="img" aria-label="Lightning invoice QR code"></div></div>
+        <div class="muted small qr-note">Scan with Wallet of Satoshi (or any Lightning wallet). The kit unlocks automatically once paid.</div>
+        <div class="invoice-str mono" id="d-invoice-str"></div>
+        <div class="btn-row">
+          <a class="btn gold" id="d-wos" href="#">Pay with Wallet of Satoshi</a>
+          <button class="btn" id="d-copy">Copy invoice</button>
+          <button class="btn" id="d-check">Check payment</button>
+          <span class="small muted" id="d-copy-status"></span>
+        </div>
+        <div class="pay-status small" id="d-pay-status">Waiting for payment…</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="card" id="d-kit" hidden>
+    <div class="card-head"><h2 id="d-kit-title">Code256 Custom Bitcoin Miner &amp; Stratum v1 Deployment Kit</h2><span class="pill pill-ok">Unlocked</span></div>
+    <p class="muted small" id="d-receipt"></p>
+    <h3 class="gold">Setup guide</h3>
+    <div id="d-steps"></div>
+    <div class="kit-file">
+      <div class="card-head"><h3 class="gold">code256_hasher.cpp</h3><button class="btn" data-dl="code256_hasher.cpp">Download code256_hasher.cpp</button></div>
+      <pre class="code" id="d-hasher"></pre>
+    </div>
+    <div class="kit-file">
+      <div class="card-head"><h3 class="gold">code256_miner.py</h3><button class="btn" data-dl="code256_miner.py">Download code256_miner.py</button></div>
+      <pre class="code" id="d-miner"></pre>
+    </div>
+    <div class="btn-row"><button class="btn gold" id="d-json">Download full kit (JSON)</button></div>
+  </section>
+</main>
+
+<footer>Bitcoin Core 32.1 · 118^118 Code256 · Deploy Your Own Miner · no keys on this site</footer>
+<script src="/qr.js"></script>
+<script src="/deploy-miner.js"></script>
+</body>
+</html>

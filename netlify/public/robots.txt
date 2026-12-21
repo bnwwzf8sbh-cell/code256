@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://btc32-118-code256.netlify.app/sitemap.xml

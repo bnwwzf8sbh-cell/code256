@@ -1,0 +1,30 @@
+# local secrets / environment
+*.local.env
+.env
+.env.*
+!.env.example
+
+# logs and runtime state
+*.log
+fleet/logs/
+fleet/run/
+miner/fleet/logs/
+miner/fleet/run/
+
+# python
+__pycache__/
+*.pyc
+
+# compiled native binaries
+code256_hasher
+*.o
+*.out
+
+# node / netlify
+node_modules/
+.netlify/
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/
